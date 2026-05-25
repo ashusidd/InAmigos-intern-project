@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InAmigos Foundation | Empowering Lives</title>
+
+    <style>
+        /* === 1. BASIC SETUP (Variables & Smooth Scrolling) === */
+        :root {
+            --primary-color: #1abc9c;
+            /* Teal */
+            --dark-color: #2c3e50;
+            /* Navy Blue */
+            --light-bg: #f4f7f6;
+            /* Very light gray/blue */
+        }
+
+        html {
+            scroll-behavior: smooth;
+            /* Makes clicking links scroll smoothly */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* === 2. HEADER STYLING === */
+        header {
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            /* Big padding for desktop */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+        }
+
+        /* === 3. LAYOUT CONTAINERS === */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            /* Prevents it from getting too wide on huge screens */
+            margin: -30px auto 20px auto;
+            /* Pulls the content up slightly over the header */
+            position: relative;
+        }
+
+        section {
+            background-color: white;
+            margin-bottom: 40px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            /* Soft, beautiful shadow */
+        }
+
+        h2 {
+            color: var(--dark-color);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        /* === 4. PROJECT CARDS (MOBILE FIRST) === */
+        /* By default, we use CSS Grid with 1 column for mobile phones */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            /* Keeps images inside the curved borders */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            /* Smooth animation setup */
+        }
+
+        /* INTERACTIVITY: Card hover effect */
+        .project-card:hover {
+            transform: translateY(-10px);
+            /* Lifts the card up */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            /* Makes the shadow deeper */
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        /* INTERACTIVITY: Image zoom on hover */
+        .project-card:hover img {
+            transform: scale(1.05);
+            /* Slight zoom effect */
+        }
+
+        .project-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .project-info h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        /* === 5. BUTTONS === */
+        .cta-container {
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--dark-color);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            /* Pill-shaped buttons */
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        /* INTERACTIVITY: Button hover */
+        .cta-button:hover {
+            background-color: var(--primary-color);
+            transform: scale(1.05);
+            /* Makes button slightly larger */
+            box-shadow: 0 5px 15px rgba(26, 188, 156, 0.4);
+            /* Teal glowing shadow */
+        }
+
+        .cta-button.donate {
+            background-color: #e74c3c;
+            /* Red */
+        }
+
+        .cta-button.donate:hover {
+            background-color: #c0392b;
+            /* Darker red */
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        /* === 6. CONTACT & FOOTER === */
+        .contact-info {
+            background-color: #e8f8f5;
+            /* Very light teal */
+            border-left: 5px solid var(--primary-color);
+            /* Colored line on the left */
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            text-align: center;
+            font-size: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            /* Stacks text on mobile */
+            gap: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: var(--dark-color);
+            color: white;
+            margin-top: 40px;
+        }
+
+        /* =========================================
+           7. MEDIA QUERIES (RESPONSIVE DESIGN)
+           ========================================= */
+
+        /* TABLET STYLES (Screens wider than 768px) */
+        @media (min-width: 768px) {
+            .project-grid {
+                grid-template-columns: repeat(2, 1fr);
+                /* Creates 2 equal columns */
+            }
+
+            .contact-info {
+                flex-direction: row;
+                /* Places contact details side-by-side */
+                justify-content: space-around;
+            }
+
+            header h1 {
+                font-size: 3rem;
+                /* Bigger text for larger screens */
+            }
+        }
+
+        /* DESKTOP STYLES (Screens wider than 1024px) */
+        @media (min-width: 1024px) {
+            .project-grid {
+                grid-template-columns: repeat(3, 1fr);
+                /* Creates 3 equal columns */
+            }
+
+            header {
+                padding: 100px 20px 80px 20px;
+                /* Taller header for a premium look */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>#InAmigos Foundation</h1>
+        <p>Empowering Lives, Spreading Compassion</p>
+    </header>
+
+    <div class="container">
+
+        <section id="about">
+            <h2>About Us</h2>
+            <p>Founded on September 23, 2020, by Mr. Govind Shukla, <strong>InAmigos Foundation</strong> is a Section 8
+                registered non-profit organization based in Chhattisgarh. We believe in the power of collective action
+                to bring positive change in society.</p>
+            <p>We are a certified and transparent NGO (holding 80G, 12A, CSR-1, and NITI Aayog registrations) dedicated
+                to empowering underprivileged communities, protecting the environment, and serving humanity with
+                compassion.</p>
+        </section>
+
+        <section id="projects">
+            <h2>Our Key Initiatives</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Every contribution is directed towards essential causes
+                across India. Here is what we do:</p>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=400&q=80"
+                        alt="Education">
+                    <div class="project-info">
+                        <h3>Project BachpanSala</h3>
+                        <p><strong>Nurturing Young Minds</strong><br>Ensuring quality education for underprivileged
+                            children.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=400&q=80"
+                        alt="Food Distribution">
+                    <div class="project-info">
+                        <h3>Project Sewa</h3>
+                        <p><strong>Serving Humanity</strong><br>Providing essential food, ration kits, and clothing.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=400&q=80"
+                        alt="Women Empowerment">
+                    <div class="project-info">
+                        <h3>Project Udaan</h3>
+                        <p><strong>Brighter Futures</strong><br>Empowering women through skill development.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=400&q=80"
+                        alt="Animal Welfare">
+                    <div class="project-info">
+                        <h3>Project Jeev</h3>
+                        <p><strong>Spreading Compassion</strong><br>Focusing on animal rescue, protection, and feeding.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=400&q=80"
+                        alt="Environment">
+                    <div class="project-info">
+                        <h3>Project Prakriti</h3>
+                        <p><strong>Plant for Tomorrow</strong><br>Driving environmental conservation and sustainability.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=400&q=80"
+                        alt="Skill Development">
+                    <div class="project-info">
+                        <h3>Project Vikas</h3>
+                        <p><strong>Enhancing Employability</strong><br>Providing skill development programs for youth.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="join" class="cta-container">
+            <h2>Step in, Stand out, and Create Impact</h2>
+            <p>Join us and be the change you wish to see. Your support creates a more inclusive and empowered society.
+            </p>
+
+            <div style="margin-top: 30px;">
+                <a href="#" class="cta-button">Become A Volunteer</a>
+                <a href="#" class="cta-button donate">Donate Us</a>
+            </div>
+        </section>
+
+        <div class="contact-info">
+            <span><strong>📍 Address:</strong> Ward No. 5, Sipat Ujwal Nagar, Bilaspur, CG - 495555</span>
+            <span><strong>📧 Email:</strong> support@inamigosfoundation.org.in</span>
+            <span><strong>📞 Phone:</strong> +91 626 730 9902</span>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 InAmigos Foundation. All rights reserved.</p>
+        <p style="font-size: 14px; color: #1abc9c; margin-top: 10px;">Designed and Developed by Ashraf Ali</p>
+    </footer>
+
+</body>
+
+</html>
